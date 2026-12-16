@@ -15,19 +15,137 @@ MonoBehaviour:
   mSource:
     UserAgreesToHaveItOnTheScene: 0
     UserAgreesToHaveItInsideThePluginsFolder: 0
-    GoogleLiveSyncIsUptoDate: 1
-    mTerms: []
+    GoogleLiveSyncIsUptoDate: 0
+    mTerms:
+    - Term: Settings
+      TermType: 0
+      Description: 
+      Languages:
+      - Settings
+      - "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438"
+      - "\u8BBE\u7F6E"
+      - "Param\xE8tres"
+      - Einstellungen
+      - "\u8A2D\u5B9A"
+      - Impostazioni
+      - "\uC124\uC815"
+      - Ustawienia
+      - "Configura\xE7\xF5es"
+      - Ajustes
+      Flags: 0000000000000000000000
+      Languages_Touch: []
+    - Term: Menu
+      TermType: 0
+      Description: 
+      Languages:
+      - Menu
+      - "\u041C\u0435\u043D\u044E"
+      - "\u83DC\u5355"
+      - Menu
+      - Speisekarte
+      - "\u30E1\u30CB\u30E5\u30FC"
+      - Menu
+      - "\uBA54\uB274"
+      - Menu
+      - Menu
+      - "Men\xFA"
+      Flags: 0000000000000000000000
+      Languages_Touch: []
+    - Term: Play
+      TermType: 0
+      Description: 
+      Languages:
+      - Play
+      - "\u0418\u0433\u0440\u0430\u0442\u044C"
+      - "\u73A9"
+      - Jouer
+      - Spielen
+      - "\u904A\u3076"
+      - Giocare
+      - "\uB180\uB2E4"
+      - "Gra\u0107"
+      - Jogar
+      - Jugar
+      Flags: 0000000000000000000000
+      Languages_Touch: []
+    - Term: Level
+      TermType: 0
+      Description: 
+      Languages:
+      - Level {0}
+      - "\u0423\u0440\u043E\u0432\u0435\u043D\u044C {0}"
+      - "\u7EA7\u522B {0}"
+      - Niveau {0}
+      - Ebene {0}
+      - "\u30EC\u30D9\u30EB {0}"
+      - Livello {0}
+      - "\uB808\uBCA8 {0}"
+      - Poziom {0}
+      - "N\xEDvel {0}"
+      - Nivel {0}
+      Flags: 0000000000000000000000
+      Languages_Touch: []
+    - Term: Loading
+      TermType: 0
+      Description: 
+      Languages:
+      - Loading
+      - "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430"
+      - "\u52A0\u8F7D\u4E2D"
+      - Chargement
+      - Laden
+      - "\u8AAD\u307F\u8FBC\u307F\u4E2D"
+      - Caricamento
+      - "\uB85C\uB529 \uC911"
+      - "Za\u0142adunek"
+      - Carregando
+      - Cargando
+      Flags: 0000000000000000000000
+      Languages_Touch: []
     CaseInsensitiveTerms: 0
     OnMissingTranslation: 1
     mTerm_AppName: 
-    mLanguages: []
+    mLanguages:
+    - Name: English
+      Code: en-US
+      Flags: 0
+    - Name: Russian
+      Code: ru
+      Flags: 0
+    - Name: Chinese
+      Code: zh-CN
+      Flags: 0
+    - Name: French
+      Code: fr-FR
+      Flags: 0
+    - Name: German
+      Code: de-DE
+      Flags: 0
+    - Name: Japanese
+      Code: ja
+      Flags: 0
+    - Name: Italian
+      Code: it-IT
+      Flags: 0
+    - Name: Korean
+      Code: ko
+      Flags: 0
+    - Name: Polish
+      Code: pl
+      Flags: 0
+    - Name: Portuguese
+      Code: pt-BR
+      Flags: 0
+    - Name: Spanish
+      Code: es-ES
+      Flags: 0
     IgnoreDeviceLanguage: 0
     _AllowUnloadingLanguages: 0
-    Google_WebServiceURL: 
-    Google_SpreadsheetKey: 
-    Google_SpreadsheetName: 
+    Google_WebServiceURL: https://script.google.com/macros/s/AKfycbyAaF5luKUqH4l-H-AKphQj-YVQeHpHKdKlCdFoGDn2vdn13sSSOJBZDpHbY6w0Q7f0/exec
+    Google_SpreadsheetKey: 1kxgx_NkvuHFeGl6ZEAAGEaafV1fVt1YE1X-db5EnSyA
+    Google_SpreadsheetName: I2Loc labutech-template Localization
     Google_LastUpdatedVersion: 
-    Google_Password: change_this
+    Google_Password: G162129mm@
     GoogleUpdateFrequency: 3
     GoogleInEditorCheckFrequency: 2
     GoogleUpdateSynchronization: 1
