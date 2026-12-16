@@ -1,11 +1,13 @@
-using System;
+﻿using System;
 using UnityEngine;
 
-namespace LabutechTemplate.Core.Services
+namespace LabutechTemplate.InputSystem.Services
 {
   public interface IInputService
   {
     event Action<bool> IsTouchDown;
     Vector3 MousePosition { get; }
+    bool IsInputting { get; }
+    Vector2 Axis { get; }
   }
 }

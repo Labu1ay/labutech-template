@@ -12,7 +12,6 @@ namespace LabutechTemplate.Core.Services
       Container.BindInterfacesAndSelfTo<SceneLoaderService>().AsSingle();
       Container.BindInterfacesAndSelfTo<GameStateService>().AsSingle();
       Container.BindInterfacesAndSelfTo<TimerService>().AsSingle();
-      Container.BindInterfacesAndSelfTo<InputService>().AsSingle();
     }
   }
 }

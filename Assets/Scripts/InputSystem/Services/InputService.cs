@@ -3,15 +3,21 @@ using UniRx;
 using UnityEngine;
 using Zenject;
 
-namespace LabutechTemplate.Core.Services
+namespace LabutechTemplate.InputSystem.Services
 {
-  public class InputService : IInputService, IInitializable, ILateDisposable
+  public abstract class InputService : IInputService, IInitializable, ILateDisposable
   {
-    public event Action<bool> IsTouchDown; 
+    protected const string Horizontal = "Horizontal";
+    protected const string Vertical = "Vertical";
+
+    public event Action<bool> IsTouchDown;
+    
     public Vector3 MousePosition => Input.mousePosition;
+    public bool IsInputting => Input.anyKey;
+    public abstract Vector2 Axis { get; }
     
     private IDisposable _disposable;
-
+    
     public void Initialize()
     {
       _disposable = Observable.EveryUpdate().Subscribe(_ =>
@@ -20,6 +26,9 @@ namespace LabutechTemplate.Core.Services
         else if(Input.GetMouseButtonUp(0)) IsTouchDown?.Invoke(false);
       });
     }
+
+    protected Vector2 SimpleInputAxis() =>
+      new(SimpleInput.GetAxis(Horizontal), SimpleInput.GetAxis(Vertical));
 
     public void LateDispose()
     {
