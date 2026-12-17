@@ -17,6 +17,7 @@ namespace LabutechTemplate.UI.Screens
     [Inject] private readonly ISceneLoaderService _sceneLoaderService;
     [Inject] private readonly IGameStateService _gameStateService;
     [Inject] private readonly ILocalLocalizationService _localLocalizationService;
+    [Inject] private readonly IAudioService _audioService;
     
     [SerializeField] private Button _settingsButton;
     [SerializeField] private Button _menuButton;
@@ -29,12 +30,20 @@ namespace LabutechTemplate.UI.Screens
     {
       _settingsButton
         .OnClickAsObservable()
-        .Subscribe(_ => _screenManager.ShowScreen<SettingsScreen>())
+        .Subscribe(_ =>
+        {
+          _screenManager.ShowScreen<SettingsScreen>();
+          _audioService.PlaySound(ClipNames.UI_Click);
+        })
         .AddTo(_disposables);
       
       _menuButton
         .OnClickAsObservable()
-        .Subscribe(_ => _sceneLoaderService.Load(Constants.MENU_SCENE_NAME))
+        .Subscribe(_ =>
+        {
+          _sceneLoaderService.Load(Constants.MENU_SCENE_NAME);
+          _audioService.PlaySound(ClipNames.UI_Click);
+        })
         .AddTo(_disposables);
 
       _levelText.text = _localLocalizationService.SetTranslation(_levelText, Terms.Level, 1);

@@ -976,6 +976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6848264042926671508}
   - component: {fileID: 3376567760633332146}
+  - component: {fileID: 643077226064866967}
   - component: {fileID: 2076534356693155030}
   - component: {fileID: 2877796223870886581}
   m_Layer: 5
@@ -1014,6 +1015,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6881208347323246869}
   m_CullTransparentMesh: 1
+--- !u!114 &643077226064866967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6881208347323246869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 611e8caa759f4c75a52411715d3139aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundOn: {fileID: 21300000, guid: d8fb76c190445d04fa9f09b6d0f0cc26, type: 3}
+  _soundOff: {fileID: 21300000, guid: f9125bc25aea001468ac26b90fda4576, type: 3}
+  _soundButton: {fileID: 2877796223870886581}
+  _imageSound: {fileID: 7726594189699111692}
 --- !u!114 &2076534356693155030
 MonoBehaviour:
   m_ObjectHideFlags: 0

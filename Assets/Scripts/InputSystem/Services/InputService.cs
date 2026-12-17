@@ -15,6 +15,7 @@ namespace LabutechTemplate.InputSystem.Services
     public Vector3 MousePosition => Input.mousePosition;
     public bool IsInputting => Input.anyKey;
     public abstract Vector2 Axis { get; }
+    public bool IsInputLocked { get; private set; }
     
     private IDisposable _disposable;
     
@@ -29,6 +30,9 @@ namespace LabutechTemplate.InputSystem.Services
 
     protected Vector2 SimpleInputAxis() =>
       new(SimpleInput.GetAxis(Horizontal), SimpleInput.GetAxis(Vertical));
+    
+    public void SetInputLockedStatus(bool isLocked) => 
+      IsInputLocked = isLocked;
 
     public void LateDispose()
     {

@@ -1,4 +1,5 @@
-﻿using LabutechTemplate.Localization.Configs;
+﻿using LabutechTemplate.Core.Services;
+using LabutechTemplate.Localization.Configs;
 using LabutechTemplate.Localization.Services;
 using TMPro;
 using UniRx;
@@ -11,6 +12,7 @@ namespace LabutechTemplate.Localization.UI
   public class SwitchLocalizationPanel : MonoBehaviour
   {
     [Inject] private readonly ILocalizationService _localizationService;
+    [Inject] private readonly IAudioService _audioService;
     [Inject] private readonly LanguagesSettingsConfig _data;
     
     [SerializeField] private TextMeshProUGUI _currentLocalizationText;
@@ -25,11 +27,19 @@ namespace LabutechTemplate.Localization.UI
       SetCurrentLanguageSettings();
       
       _previousButton
-        .OnClickAsObservable().Subscribe(_ => _localizationService.SetPreviousLanguage())
+        .OnClickAsObservable().Subscribe(_ =>
+        {
+          _localizationService.SetPreviousLanguage();
+          _audioService.PlaySound(ClipNames.UI_Click);
+        })
         .AddTo(_disposables);
       
       _nextButton
-        .OnClickAsObservable().Subscribe(_ => _localizationService.SetNextLanguage())
+        .OnClickAsObservable().Subscribe(_ =>
+        {
+          _localizationService.SetNextLanguage();
+          _audioService.PlaySound(ClipNames.UI_Click);
+        })
         .AddTo(_disposables);
       
       _localizationService.LanguageChanged += SetCurrentLanguageSettings;

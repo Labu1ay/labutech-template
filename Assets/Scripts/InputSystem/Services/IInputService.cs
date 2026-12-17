@@ -9,5 +9,7 @@ namespace LabutechTemplate.InputSystem.Services
     Vector3 MousePosition { get; }
     bool IsInputting { get; }
     Vector2 Axis { get; }
+    bool IsInputLocked { get; }
+    void SetInputLockedStatus(bool isLocked);
   }
 }

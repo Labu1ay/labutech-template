@@ -12,6 +12,7 @@ namespace LabutechTemplate.UI.Screens
   {
     [Inject] private readonly IScreenManager _screenManager;
     [Inject] private readonly ISceneLoaderService _sceneLoaderService;
+    [Inject] private readonly IAudioService _audioService;
 
     [SerializeField] private Button _playButton;
     [SerializeField] private Button _settingsButton;
@@ -22,12 +23,20 @@ namespace LabutechTemplate.UI.Screens
     {
       _playButton
         .OnClickAsObservable()
-        .Subscribe(_ => _sceneLoaderService.Load(Constants.GAME_SCENE_NAME))
+        .Subscribe(_ =>
+        {
+          _sceneLoaderService.Load(Constants.GAME_SCENE_NAME);
+          _audioService.PlaySound(ClipNames.UI_Click);
+        })
         .AddTo(_disposables);
       
       _settingsButton
         .OnClickAsObservable()
-        .Subscribe(_ => _screenManager.ShowScreen<SettingsScreen>())
+        .Subscribe(_ =>
+        {
+          _screenManager.ShowScreen<SettingsScreen>();
+          _audioService.PlaySound(ClipNames.UI_Click);
+        })
         .AddTo(_disposables);
     }
 
