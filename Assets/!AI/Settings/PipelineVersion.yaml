@@ -1,0 +1,94 @@
+﻿# Pipeline version - the single source for the version stamp.
+#
+# Semver semantics for a pipeline:
+#   MAJOR - breaking changes to structure or the import procedure (moved
+#           folders, changed contracts - a re-import needs manual care)
+#   MINOR - new capabilities (skills, tools, subsystem blueprints)
+#   PATCH - fixes, doc updates, internal refactors
+#
+# When to bump: at EXPORT REVIEW, not per commit - the version describes what
+# ships to a recipient, so one bump covers everything since the last entry.
+# /pipeline-overview-sync proposes the bump when refreshing the overview, and
+# export-pipeline.py WARNS when pipeline commits are newer than the top
+# changelog entry here. The script also reads `version:` and stamps
+# version + commit hash + date into IMPORT-START.md automatically, so the
+# mechanical half of the stamp is never stale.
+version: 3.0.0
+
+# Curated changelog for export recipients (this repo's git history does not
+# travel with the archive). Newest first; keep only the last ~5 versions.
+changelog:
+  - version: 3.0.0
+    date: 2026-12-17
+    notes: >-
+      Local fork for LabuTech games (PC, Android, iOS). GameConventions.md
+      replaces PlayableConventions.md and describes the architecture in
+      Assets/Scripts; new game-feature skill; work-cycle, scope-planning,
+      resource-scout, and convention-check reworked; the playable-start and
+      playable-finish verbs and the PlayableSnapshot/PlayableState files
+      removed in favour of a living ProjectSnapshot.
+  - version: 2.3.2
+    date: 2026-08-11
+    notes: >-
+      Import into a project that is already mid-production. A new
+      ImportExistingProject.md section 6 covers the case across every import
+      variant: the knowledge accumulated before the pipeline (design docs, a
+      previous agent's corpus, or a previous deployment's Memory/ADR files) is
+      harvested into ProjectSnapshot/PlayableSnapshot before its containers are
+      retired - previously the upgrade path recommended deleting them
+      unharvested - and the project's existing task list is converted into the
+      backlog with an explicit triage (drop tech-debt, archive what the code
+      shows is done, re-detail the rest via scope-planning). The trigger is
+      mechanical, not a judgement call: import-check.py now reports a
+      target-lifecycle line (mid-flight / closed / none) that routes the import
+      agent. The playable-start live-work guard separates a donor from live
+      work the same way: a finished lifecycle (stage: finished) routes to the
+      normal fork-and-reset instead of being treated as a playable to adopt.
+  - version: 2.3.1
+    date: 2026-08-11
+    notes: >-
+      Hardening pass from a static review of the canon. The smoke gate is now
+      executable on a messy inherited base: a console baseline snapshot taken
+      before the first edit defines what counts as a NEW warning or exception,
+      so pre-existing noise neither hides a regression nor blocks a good
+      change. Lifecycle boundaries tightened: session numbering survives a
+      pipeline reset (no collision with session references in the donor's
+      history), and deferred tasks no longer count as open work, so a
+      tech-debt-only backlog ends the run cleanly. The headless runner refuses
+      to launch over a dirty or mid-rebase worktree (--allow-dirty overrides)
+      and its lock is crash-safe. The work-cycle skill was distilled — same
+      rules, less prompt.
+  - version: 2.3.0
+    date: 2026-08-09
+    notes: >-
+      Field-validated hardening from the first full production run (a 26-session
+      playable driven to finish; 15 retro-audit changes). New conventions: the
+      operator-as-director staging playbook (PlayableDirection.md, direction:
+      tags, beat-component reuse) and scene/asset craft rules
+      (PlayableSceneConventions.md). Verification hardened: an optional
+      ad-network build-probe gate beat (Luna/Bridge.NET reproduction tools
+      included), standing Baseline invariants asserted by every smoke run, and
+      pixel-level oracles for visual claims. The headless runner drains
+      backlogs overnight (--keep-going retries, --stop/--status control).
+      Operator specs are captured verbatim into SpecIntake/; playable-start
+      gained a guarded adopted-mid-flight entry; snapshot and backlog carry
+      anti-bloat hygiene contracts.
+  - version: 2.2.0
+    date: 2026-08-02
+    notes: >-
+      Unattended sessions: Tools/run-work-cycle.py runs /work-cycle --batch
+      headless via claude -p (--sessions N|all, streamed logs, lock, timeout)
+      while the Unity Editor + MCP stay open. The batch contract inside the
+      work-cycle skill fail-fasts on missing prerequisites with a parseable
+      WORK-CYCLE-STATUS marker and ends every run with a handoff report an
+      interactive session can pick up later.
+  - version: 2.1.0
+    date: 2026-08-02
+    notes: >-
+      Lessons from the first live playable run folded back into the pipeline.
+      Work-cycle now batches backlog tasks toward a size-point session cap
+      (PipelineSettings.yaml) keeping dependency clusters together, and its
+      smoke gate is hardened (scene probes, visual beat, GUID validation).
+      New: zero-friction operator feedback capture into a write-only
+      Assets/!AI/Feedback/ folder. Pipeline-import now handles a target that
+      already runs a previous deployment (re-import/upgrade).

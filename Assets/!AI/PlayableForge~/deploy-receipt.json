@@ -1,0 +1,32 @@
+{
+  "name": "Playable",
+  "config_hash": "df0bdcaf940c",
+  "root": ".",
+  "files": [
+    {
+      "src": "work-cycle/references/environment-quirks.md",
+      "dest": ".claude/skills/work-cycle/references/environment-quirks.md",
+      "sha256": "b829e547fc07212eb9b1040d32e09841b42801a49eaac1d9b2a7e90e20cb0f85"
+    },
+    {
+      "src": "work-cycle/references/texture-gen.md",
+      "dest": ".claude/skills/work-cycle/references/texture-gen.md",
+      "sha256": "7deff5ff475225f3b551ad3dcc69b15f2d03c3d95d5e4cb8a59b33f9c1988e3f"
+    },
+    {
+      "src": "work-cycle/SKILL.md",
+      "dest": ".claude/skills/work-cycle/SKILL.md",
+      "sha256": "dc358ae94cc1c81fb347ea68ec14acdda9126b562f13e7a7f820ae59e0ee12f0"
+    },
+    {
+      "src": "scope-planning/SKILL.md",
+      "dest": ".claude/skills/scope-planning/SKILL.md",
+      "sha256": "d2b4650e5d78705f35e3cd808c3f4c15b34db423e60562ceb92f8150411771f8"
+    },
+    {
+      "src": "resource-scout/SKILL.md",
+      "dest": ".claude/skills/resource-scout/SKILL.md",
+      "sha256": "74ae9728c20b1b970d149987ad0f2b9107057958a7db0c5041fa7e7b8a53edf9"
+    }
+  ]
+}

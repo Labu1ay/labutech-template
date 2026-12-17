@@ -50,11 +50,11 @@ namespace LabutechTemplate.Core.Services
     public async void PlaySound(string audioClipName, float volume = 1f, bool isLoop = false, float pitch = 1f,
       Action callback = null)
     {
-      var audioSource = _audioSourcePool.Instantiate(_audioSourcePrefab, _content);
-
       AudioClip audioClip = _audioClipConfig.GetAudioClip(audioClipName);
 
       if (!audioClip) return;
+
+      var audioSource = _audioSourcePool.Instantiate(_audioSourcePrefab, _content);
 
       audioSource.clip = audioClip;
       audioSource.loop = isLoop;

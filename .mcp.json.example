@@ -1,0 +1,14 @@
+{
+  "_comment": "Template for the machine-local .mcp.json (git-ignored). Copy to .mcp.json and fill real values. Docs: Assets/!AI/Docs/Deployment/NewMachine.md section 6. UnityMCP is NOT configured here - it is registered from the Unity editor (Window -> MCP for Unity -> Auto-Setup).",
+  "mcpServers": {
+    "nano-banana": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["nanobanana-mcp-server@latest"],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+        "GEMINI_MODEL": "gemini-3.1-flash-image"
+      }
+    }
+  }
+}

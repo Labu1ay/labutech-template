@@ -1,0 +1,26 @@
+# PLAYABLE-MODE .editorconfig (Playables track). Template — in a playable repo this file's
+# content REPLACES Assets/.editorconfig (applied at import/bootstrap time; never active in
+# this canon repo). Matches Playable.ruleset: correctness family stays warning, the entire
+# style/naming/design family is silenced project-wide (the inherited base would storm, and
+# playable new code is allowed the same idioms). Read by IDE + dotnet-format only — Unity's
+# csc takes severities from the ruleset.
+
+root = true
+
+[*.cs]
+
+# --- silence the whole style family (braces, var, expression bodies, naming, namespaces) ---
+dotnet_analyzer_diagnostic.category-Style.severity = none
+dotnet_diagnostic.IDE1006.severity = none
+dotnet_diagnostic.IDE0130.severity = none
+dotnet_diagnostic.CA1050.severity = none
+
+# --- silence the design family (public fields, mutable statics) ---
+dotnet_diagnostic.CA1051.severity = none
+dotnet_diagnostic.CA2211.severity = none
+
+# --- correctness family stays on (PlayableConventions.md survivors 2-4) ---
+dotnet_diagnostic.UNT0007.severity = warning
+dotnet_diagnostic.UNT0008.severity = warning
+dotnet_diagnostic.UNT0010.severity = warning
+dotnet_diagnostic.UNT0029.severity = warning

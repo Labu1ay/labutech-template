@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Per-asmdef wrapper. Unity binds a ruleset to an assembly only from the asmdef's own folder,
+     so this thin file must exist next to every linted asmdef; it just <Include>s the single
+     canonical rule list (no copy-drift). Canonical: Assets/!AI/CodeConvention/Linter/Playable.ruleset. -->
+<RuleSet Name="Project conventions" ToolsVersion="10.0">
+  <Include Path="../../../CodeConvention/Linter/Playable.ruleset" Action="Default" />
+</RuleSet>

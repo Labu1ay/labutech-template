@@ -1,0 +1,122 @@
+meta:
+  updated_at: "2026-12-17"
+  updated_note: "pipeline switched to game development; gotchas added"
+  git_hash: "8ce1cb8"
+
+architecture:
+  targets: "PC (Standalone), Android, iOS"
+  pattern: "Zenject DI (ProjectContext + one SceneContext per scene + prefab GameObjectContexts), interface-backed services, UniRx subscriptions, UniTask async"
+  layout:
+    own_code: "Assets/Scripts/ (namespace LabutechTemplate.*; no asmdef - compiles into Assembly-CSharp)"
+    scenes: "Assets/Scenes/{Loading,Menu,Game}.unity (build order 0,1,2)"
+    runtime_loaded: "Assets/Resources/ (ProjectContext, Player, AudioSource, LoadingCurtain prefabs; I2Languages, DOTweenSettings)"
+    configs: "Assets/Configs/*.asset"
+    screens: "Assets/UI/Screens/*.prefab"
+    ui_content: "Assets/Content/{UI,Fonts}, Assets/Prefabs/UI/"
+    third_party: "Assets/Plugins/, Assets/Feel/, Assets/I2/, Assets/Epic Toon FX/, Assets/Animated Loading Icons/, Assets/QuickOutline/, Assets/CameraScaler/"
+  key_constraints:
+    - "Unity 2022.3.62f3, URP 14; built-in (old) Input Manager only (activeInputHandler 0)"
+    - "Flow starts at Loading.unity; editor helper: menu Labutech/Start From Scene (start scene, clear PlayerPrefs)"
+    - "Runtime prefabs are loaded by Resources path string (const in the owning service) - moving/renaming them breaks loading silently until runtime"
+    - "Own code uses 2-space indent, _camelCase private fields; UI/ManualLayout is an imported style (tabs, m_ prefix)"
+    - "AudioClipConfig and LanguagesSettingsConfig are Odin SerializedScriptableObjects (dictionaries edited in the Odin inspector)"
+    - "UI canvases: ScaleWithScreenSize, reference 1080x1920; orientation is auto-rotation; no safe-area handling exists yet"
+    - "GameController/MenuController inject the concrete GameStateService, not IGameStateService - keep BindInterfacesAndSelfTo"
+    - "Bootstrapper disables Debug logging outside the editor and sets targetFrameRate 120"
+
+key_systems:
+  CoreServices:
+    location: "Assets/Scripts/Core/Services/"
+    pattern: "POCO services bound AsSingle in CoreServicesInstaller (ProjectContext)"
+    notes: "Asset, Saving, Audio, SceneLoader, GameState, Timer, Vibration; new global service = class + interface + line in this installer"
+  AssetService:
+    location: "Assets/Scripts/Core/Services/AssetService/"
+    pattern: "Resources + DiContainer.InstantiatePrefab"
+    notes: "Pass the caller's DiContainer so scene bindings resolve in the spawned prefab"
+  SavingService:
+    location: "Assets/Scripts/Core/Services/SavingService/"
+    pattern: "Typed SaveContainer<T> per key, Newtonsoft JSON in PlayerPrefs"
+    notes: "Mutate container.Item, then call SaveKey/Save explicitly; same key with another T throws"
+  AudioService:
+    location: "Assets/Scripts/Core/Services/AudioService/"
+    pattern: "Pooled AudioSources, clips looked up by string name"
+    notes: "New sound = const in ClipNames + entry in Assets/Configs/AudioClipConfig.asset; a missing clip is silently skipped"
+  SceneLoaderService:
+    location: "Assets/Scripts/Core/Services/SceneLoaderService/"
+    pattern: "LoadSceneAsync behind the LoadingCurtain (1s fade each way)"
+    notes: "Scene names live in Assets/Scripts/Constants.cs"
+  GameStateService:
+    location: "Assets/Scripts/Core/Services/GameStateService/"
+    pattern: "ReactiveProperty<GameStateType> + Started/Finished events"
+    notes: "SETTINGS state locks player input; SettingsScreen restores the previous state on close"
+  TimerService:
+    location: "Assets/Scripts/Core/Services/TimerService/"
+    pattern: "Persistent UTC-based timers by string id (ITickable)"
+    notes: "Unused by game code so far; timers expired while offline are dropped on load without OnFinished"
+  Input:
+    location: "Assets/Scripts/InputSystem/Services/"
+    pattern: "IInputService; Mobile impl on Android/iOS, Standalone impl on PC and in the editor"
+    notes: "Axis = SimpleInput joystick (InputHeroScreen), keyboard fallback in the Standalone impl; consumers check IsInputLocked themselves"
+  Player:
+    location: "Assets/Scripts/Hero/"
+    pattern: "PlayerFactory spawns Resources/Player; the prefab has its own GameObjectContext with PlayerInstaller"
+    notes: "PlayerMovementConfig is bound only inside the Player prefab context; await GetPlayerAsync() to reach the player"
+  Camera:
+    location: "Assets/Scripts/Camera/Components/FollowCamera.cs"
+    pattern: "Rig in Game.unity copies the player position every frame"
+  SceneControllers:
+    location: "Assets/Scripts/Controllers/"
+    pattern: "Per-scene IInitializable entry point + MonoInstaller"
+    notes: "GameController / MenuController set the state and show the first screens"
+  ScreenSystem:
+    location: "Assets/Scripts/UI/ScreenSystem/, screens in Assets/Scripts/UI/Screens/"
+    pattern: "IScreenManager.ShowScreen<T>/HideScreen<T>/DestroyScreen<T>, one lazily created instance per type per scene"
+    notes: "New screen = Screen subclass + prefab + entry in the _screens list of ScreenSystemInstaller in each scene using it"
+  Localization:
+    location: "Assets/Scripts/Localization/"
+    pattern: "LocalizationService (global, wraps I2) + LocalLocalizationService (tracks texts and refreshes on language change)"
+    notes: "LocalLocalizationServicesInstaller sits in GameScreen's GameObjectContext only - other screens need their own; terms in Resources/I2Languages.asset, consts in Terms.cs"
+  ManualLayout:
+    location: "Assets/Scripts/UI/ManualLayout/"
+    pattern: "Explicit Recalculate() layout groups replacing uGUI LayoutGroups"
+    notes: "Available but not used in any current scene or prefab"
+
+wiring:
+  project_context: "Resources/ProjectContext.prefab: CoreConfigsInstaller, CoreServicesInstaller, InputServicesInstaller, LocalizationServicesInstaller"
+  scene_contexts:
+    Loading: "no installers; Bootstrapper -> state INITIAL -> load Menu"
+    Menu: "MenuControllerInstaller, ScreenSystemInstaller (MenuScreen, SettingsScreen)"
+    Game: "GameControllerInstaller, PlayerFactoryInstaller, ScreenSystemInstaller (GameScreen, InputHeroScreen, SettingsScreen)"
+  game_start: "GameController.Initialize: state GAME -> GameScreen -> spawn Player at origin -> InputHeroScreen -> loop GameLoop audio"
+  navigation: "MenuScreen Play -> Game; GameScreen Menu -> Menu; Settings opens as an overlay in both"
+  save_keys: "AudioMute, CurrentLanguage, TimerService_Save"
+
+gotchas:
+  - "ObjectPool<T> creates objects with Object.Instantiate: they are not injected"
+  - "Defines ODIN_INSPECTOR*, UNITASK_DOTWEEN_SUPPORT, MOREMOUNTAINS_NICEVIBRATIONS_INSTALLED exist only for Standalone: awaiting a tween breaks Android and iOS builds"
+  - "Installers must be listed in the context's Mono Installers; being in the hierarchy is not enough"
+  - "Player prefab has two solid colliders under one Rigidbody: a trigger can fire twice per touch"
+  - "Namespace LabutechTemplate.Camera hides UnityEngine.Camera in project code; alias it"
+  - "LocalLocalizationService.SetTranslation appends to a list on every call; call it once per text"
+
+dependencies:
+  - name: "Zenject (Assets/Plugins)"
+    version: "9.2.0"
+  - name: "UniTask (Assets/Plugins)"
+    version: "2.5.3"
+  - name: "UniRx (Assets/Plugins)"
+    version: "vendored"
+  - name: "DOTween (Assets/Plugins/Demigiant)"
+    version: "vendored"
+  - name: "Odin Inspector (Assets/Plugins/Sirenix)"
+    version: "3.3 (by define symbols)"
+  - name: "SimpleInput (Assets/Plugins)"
+    version: "vendored"
+  - name: "I2 Localization"
+    version: "2.8.20 f2"
+  - name: "NiceVibrations / Lofelt (Assets/Feel)"
+    version: "vendored"
+  - name: "com.unity.nuget.newtonsoft-json"
+    version: "3.2.2"
+  - name: "com.coplaydev.unity-mcp"
+    version: "git main @ 81542a7"

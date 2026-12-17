@@ -1,0 +1,42 @@
+# Pipeline settings - operator-tunable knobs of the pipeline machinery itself.
+#
+# Scope: defaults that shape how the pipeline behaves across every session.
+#
+# Boundary: knobs stay simple planning-time heuristics (numbers summed once when
+# a batch is built). The runtime budget machinery (budget-verify, Budgets.yaml,
+# per-session token ledgers) was cut by design - do not grow it back here.
+
+work_cycle:
+  # --- Session volume, in size points -------------------------------------
+  # Points are the tuning unit: cheap to sum at batch time, stable to reason
+  # about. Tokens are the underlying reality; provisional mapping (recalibrate
+  # after the first sessions):
+  #
+  #   1 point ~ 8-10k tokens all-in (code + verification/reads for the task)
+  #   XS = 1  (~8k)    trivial change, 1 file
+  #   S  = 2  (~15-20k) small fix/feature, 1-3 files
+  #   M  = 4  (~30-40k) moderate, 3-7 files
+  #   L  = 8  (~60-80k) large, multiple systems (also the price of an unsized task)
+  #   XL = 16           never reaches a session - scope-planning splits it
+  #
+  # Session machinery overhead (skill + snapshots + backlog reads + smoke gate
+  # + close) adds ~40-60k tokens on top of task work. Design target: ~300-400k
+  # tokens per session all-in (1M context window, no compaction pressure)
+  # -> cap of 30-40 points. Default 36 ~ 340k.
+  size_points: {XS: 1, S: 2, M: 4, L: 8, XL: 16}
+  session_point_cap: 36
+
+  # Sprawl guard: a many-XS batch is cheap in points but expensive in context
+  # switches - hard cap on task count regardless of points.
+  max_tasks_per_session: 10
+
+  # --- Build probe (optional) ---------------------------------------------
+  # When the target ad network runs its own compile/translation stage (e.g.
+  # Playworks/Luna translating C# to JS via Bridge.NET), "it compiles in Unity"
+  # is not evidence the build CONVERTS - the network's toolchain accepts a
+  # different language subset. Set build_probe_cmd to a command that reproduces
+  # that stage locally (exit 0 = green); the work-cycle gate then runs it as a
+  # mandatory beat whenever the session touched Assets/**/*.cs. Leave empty for
+  # targets without such a stage.
+  # Luna example: "python Tools/luna-compile-probe.py"
+  build_probe_cmd: ""

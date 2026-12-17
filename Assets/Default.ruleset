@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Root ruleset: governs PREDEFINED assemblies only (Assembly-CSharp*), which in this
+     project means reference/example code (Assets/UnityEDU/). Conventions do not apply
+     there, so the analyzer rules that are Warning-by-default are silenced to keep the
+     Unity console (and the read_console compile gate) clean.
+     Production assemblies get their severities from the Default.ruleset next to each
+     .asmdef. Rule meaning lives in Assets/!AI/CodeConvention/Linter/. -->
+<RuleSet Name="Reference code — conventions silenced" ToolsVersion="10.0">
+  <Rules AnalyzerId="Microsoft.Unity.Analyzers" RuleNamespace="Microsoft.Unity.Analyzers">
+    <Rule Id="UNT0007" Action="None" />
+    <Rule Id="UNT0008" Action="None" />
+    <Rule Id="UNT0010" Action="None" />
+  </Rules>
+</RuleSet>

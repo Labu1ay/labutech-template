@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PLAYABLE-MODE severities (Playables track, Assets/!AI/Docs/Playables/ConventionsAndLinterAnalysis.md).
+     Sibling of Project.ruleset — selected per project class at import/bootstrap time: in a playable
+     repo every asmdef's thin Default.ruleset wrapper <Include>s THIS file instead of Project.ruleset.
+     Never wired in normal mode; this canon repo keeps Project.ruleset active.
+     Policy: correctness family (UNT fake-null / lifecycle misuse — backs PlayableConventions.md
+     survivors 2-4) stays Warning; the entire style/design family is silenced PROJECT-WIDE — it would
+     storm on the inherited base, and playable-mode new code is allowed the same idioms (public
+     fields, free naming, no namespace ceremony). Unlisted UNT rules keep their analyzer defaults
+     (mostly Warning) - they are correctness/perf and stay wanted. -->
+<RuleSet Name="Playable conventions" ToolsVersion="10.0">
+  <Rules AnalyzerId="Microsoft.Unity.Analyzers" RuleNamespace="Microsoft.Unity.Analyzers">
+    <Rule Id="UNT0007" Action="Warning" />
+    <Rule Id="UNT0008" Action="Warning" />
+    <Rule Id="UNT0010" Action="Warning" />
+    <Rule Id="UNT0029" Action="Warning" />
+  </Rules>
+  <Rules AnalyzerId="Microsoft.CodeAnalysis.NetAnalyzers" RuleNamespace="Microsoft.CodeAnalysis.NetAnalyzers">
+    <Rule Id="CA1050" Action="None" />
+    <Rule Id="CA1051" Action="None" />
+    <Rule Id="CA2211" Action="None" />
+  </Rules>
+  <Rules AnalyzerId="Microsoft.CodeAnalysis.CSharp.CodeStyle" RuleNamespace="Microsoft.CodeAnalysis.CSharp.CodeStyle">
+    <Rule Id="IDE0011" Action="None" />
+    <Rule Id="IDE0021" Action="None" />
+    <Rule Id="IDE0022" Action="None" />
+    <Rule Id="IDE0023" Action="None" />
+    <Rule Id="IDE0024" Action="None" />
+    <Rule Id="IDE0061" Action="None" />
+    <Rule Id="IDE1006" Action="None" />
+  </Rules>
+</RuleSet>

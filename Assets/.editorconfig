@@ -1,0 +1,23 @@
+# Linter severities: only the correctness family warns; style is governed by
+# Assets/!AI/CodeConvention/GameConventions.md and checked by /convention-check.
+# Based on the PLAYABLE-MODE config of the original pipeline.
+
+root = true
+
+[*.cs]
+
+# --- silence the whole style family (braces, var, expression bodies, naming, namespaces) ---
+dotnet_analyzer_diagnostic.category-Style.severity = none
+dotnet_diagnostic.IDE1006.severity = none
+dotnet_diagnostic.IDE0130.severity = none
+dotnet_diagnostic.CA1050.severity = none
+
+# --- silence the design family (public fields, mutable statics) ---
+dotnet_diagnostic.CA1051.severity = none
+dotnet_diagnostic.CA2211.severity = none
+
+# --- correctness family stays on ---
+dotnet_diagnostic.UNT0007.severity = warning
+dotnet_diagnostic.UNT0008.severity = warning
+dotnet_diagnostic.UNT0010.severity = warning
+dotnet_diagnostic.UNT0029.severity = warning

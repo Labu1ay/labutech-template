@@ -1,0 +1,54 @@
+#!/bin/sh
+# Pre-commit gate. Install once: git config core.hooksPath Tools/git-hooks
+# Cross-platform: Python 3 (prefer `python`, fall back to `python3`).
+
+# --- 1. Secret guard: never let known-sensitive files into a commit ---
+# Defense-in-depth on top of .gitignore (a force-add or a stale-tracked file slips past ignores).
+# --diff-filter=d excludes deletions, so untracking one of these (git rm --cached) still commits.
+staged=$(git diff --cached --name-only --diff-filter=d)
+blocked=""
+for f in $staged; do
+    case "$f" in
+        .mcp.json|*/.mcp.json) blocked="$blocked $f" ;;
+        .claude/settings.local.json) blocked="$blocked $f" ;;
+        Tools/agent-worker/.env|*/agent-worker/.env) blocked="$blocked $f" ;;
+    esac
+done
+if [ -n "$blocked" ]; then
+    echo "pre-commit: refusing to commit secret/local files:$blocked" >&2
+    echo "  Unstage with: git rm --cached <file>  (keeps your working copy)" >&2
+    exit 1
+fi
+
+# --- resolve a python 3 interpreter for the checks below ---
+if command -v python >/dev/null 2>&1; then
+    PY=python
+elif command -v python3 >/dev/null 2>&1; then
+    PY=python3
+else
+    echo "pre-commit: python not found - cannot run pipeline checks" >&2
+    exit 1
+fi
+
+# --- 2. Pipeline path-reference integrity ---
+"$PY" Tools/path-verify.py || exit 1
+
+# --- 3. PromptForge deploy freshness (config <-> deployed skills, active preset) ---
+# Only fires when the commit touches the config or a generated skill, and warn-skips when
+# prompt-linker isn't installed (see Tools/promptforge-check.py).
+"$PY" Tools/promptforge-check.py --staged || exit 1
+
+# --- 4. Pipeline-tooling tests (MI-025) ---
+# Run the pytest suite only when the commit touches pipeline files: tooling (Tools/), anything
+# under .claude/, or Assets/!AI/ content - the deploy-contract tests (test_deploy_contract.py)
+# guard new pipeline entries and Deployment-doc anchors, so those paths must trigger the suite
+# too, not just Tools/. Warn-skips when pytest isn't installed so a contributor isn't blocked.
+if git diff --cached --name-only --diff-filter=d | grep -qE '^(Tools/|\.claude/|Assets/!AI/)'; then
+    if "$PY" -m pytest --version >/dev/null 2>&1; then
+        "$PY" -m pytest Tools/tests -q || exit 1
+    else
+        echo "pre-commit: pytest not installed - skipping pipeline-tooling tests" >&2
+    fi
+fi
+
+exit 0

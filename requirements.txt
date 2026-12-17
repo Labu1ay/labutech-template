@@ -1,0 +1,7 @@
+# Python dependencies for the AgentOps pipeline tooling (Tools/**, .claude/ scripts).
+# Install after cloning:  pip install -r requirements.txt
+# Pin exact versions for reproducible tooling across machines.
+
+prompt-linker==2.0.0   # AOT compiler/linker for LLM agent prompts (https://pypi.org/project/prompt-linker/)
+pyyaml==6.0.3          # YAML parsing for pipeline tooling (export-pipeline.py, lint-fix.py)
+pytest==9.1.1          # test runner for Tools/tests/ (MI-025)

@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Read(Assets/!AI/Feedback/Session_*.md)",
+      "Read(Assets/!AI/Feedback/20*.md)"
+    ]
+  },
+  "enabledMcpjsonServers": ["unityMCP"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python Tools/hooks/session-start-check.py",
+            "timeout": 15,
+            "statusMessage": "AgentOps session-start check"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__UnityMCP__create_script|mcp__UnityMCP__manage_script|mcp__UnityMCP__apply_text_edits|mcp__UnityMCP__script_apply_edits|mcp__UnityMCP__delete_script",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python Tools/hooks/block-mcp-cs-edit.py",
+            "timeout": 10,
+            "statusMessage": "Checking no-mcp-for-cs-files rule"
+          }
+        ]
+      }
+    ]
+  }
+}

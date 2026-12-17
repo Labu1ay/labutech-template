@@ -7,10 +7,10 @@ namespace LabutechTemplate.InputSystem.Services
   {
     public override void InstallBindings()
     {
-      if (Application.isEditor) 
-        Container.BindInterfacesAndSelfTo<StandaloneInputService>().AsSingle();
-      else 
+      if (Application.isMobilePlatform) 
         Container.BindInterfacesAndSelfTo<MobileInputService>().AsSingle();
+      else 
+        Container.BindInterfacesAndSelfTo<StandaloneInputService>().AsSingle();
     }
   }
 }

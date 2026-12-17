@@ -18,7 +18,7 @@ namespace LabutechTemplate.Utils.Extensions
     }
 
     public static bool IsNullOrEmpty(this string str) => 
-      !string.IsNullOrWhiteSpace(str);
+      string.IsNullOrWhiteSpace(str);
 
     public static T PickRandom<T>(this IEnumerable<T> collection)
     {

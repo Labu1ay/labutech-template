@@ -1,0 +1,16 @@
+{
+    "name": "UnityTraining2026.AI.Editor",
+    "rootNamespace": "UnityTraining2026.AI.Editor",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

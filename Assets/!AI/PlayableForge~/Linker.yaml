@@ -1,0 +1,16 @@
+# Pipeline skill sources. Generates three deployed skills in .claude/skills/ from slotless
+# skeletons (compiled verbatim). Adapted from the playable pipeline 2.3.2 to game
+# development; the folder and config keep their original names because tools refer to them.
+# Edit a skeleton, then: python -m prompt_linker deploy "Assets/!AI/PlayableForge~" --root .
+# Tools/promptforge-check.py gates freshness.
+
+name: Playable
+linker_version: 2.1.0
+
+deploy:
+  - skill: work-cycle
+    dest: .claude/skills/work-cycle
+  - skill: scope-planning
+    dest: .claude/skills/scope-planning
+  - skill: resource-scout
+    dest: .claude/skills/resource-scout

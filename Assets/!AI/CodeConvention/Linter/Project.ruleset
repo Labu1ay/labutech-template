@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CANONICAL production-assembly severities for the convention linter (MI-001).
+     Single source of truth: every linted asmdef's own Default.ruleset is a thin wrapper that
+     <Include>s this file, so the rule list lives in ONE place (no copy-drift as assemblies grow).
+     Unity does not pass .editorconfig to csc, so console severities come from rulesets;
+     .editorconfig stays the source for IDE + dotnet format. Rule meaning: this Linter/ folder.
+     Only option-independent rules are raised: var preferences (IDE0007/0008) and namespace-match
+     (IDE0130) need .editorconfig options csc never sees, so they stay IDE/dotnet-format-side.
+     UNT0029 needs analyzer >=1.14 (Roslyn 4.x; Unity 2022.2+). -->
+<RuleSet Name="Project conventions" ToolsVersion="10.0">
+  <Rules AnalyzerId="Microsoft.Unity.Analyzers" RuleNamespace="Microsoft.Unity.Analyzers">
+    <Rule Id="UNT0007" Action="Warning" />
+    <Rule Id="UNT0008" Action="Warning" />
+    <Rule Id="UNT0010" Action="Warning" />
+    <Rule Id="UNT0029" Action="Warning" />
+  </Rules>
+  <Rules AnalyzerId="Microsoft.CodeAnalysis.NetAnalyzers" RuleNamespace="Microsoft.CodeAnalysis.NetAnalyzers">
+    <Rule Id="CA1050" Action="Warning" />
+    <Rule Id="CA1051" Action="Warning" />
+    <Rule Id="CA2211" Action="Warning" />
+  </Rules>
+  <Rules AnalyzerId="Microsoft.CodeAnalysis.CSharp.CodeStyle" RuleNamespace="Microsoft.CodeAnalysis.CSharp.CodeStyle">
+    <Rule Id="IDE0011" Action="Warning" />
+    <Rule Id="IDE0021" Action="Warning" />
+    <Rule Id="IDE0022" Action="Warning" />
+    <Rule Id="IDE0023" Action="Warning" />
+    <Rule Id="IDE0024" Action="Warning" />
+    <Rule Id="IDE0061" Action="Warning" />
+    <Rule Id="IDE1006" Action="Warning" />
+  </Rules>
+</RuleSet>
